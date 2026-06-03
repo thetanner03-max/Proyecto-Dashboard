@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seguimiento academico tutorial</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-frame">
+      <div class="app-shell">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark">CN</div>
+            <div>
+              <p class="eyebrow">Sistema de seguimiento</p>
+              <h1>Rendimiento academico tutorial</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <div class="role-switch" aria-label="Tipo de acceso">
+              <button class="role-tab active" type="button" data-login-role="student">Alumnos</button>
+              <button class="role-tab" type="button" data-login-role="tutor">Tutor</button>
+            </div>
+            <button class="theme-toggle" type="button" id="theme-toggle">Modo oscuro</button>
+          </div>
+        </header>
+
+        <main>
+          <section class="view active" id="access-view" aria-labelledby="access-heading">
+            <div class="access-layout">
+              <section class="access-copy">
+                <p class="eyebrow">Acceso privado</p>
+                <h2 id="access-heading">Seguimiento academico por perfil</h2>
+                <p class="muted">
+                  Cada usuario entra a su propio entorno. El alumno solo consulta y captura su informacion; el tutor solo revisa el panel de tutorados.
+                </p>
+                <div class="preview-panel" id="access-preview"></div>
+              </section>
+
+              <section class="login-card" aria-labelledby="login-heading">
+                <div class="login-heading">
+                  <p class="eyebrow" id="login-kicker">Acceso alumnos</p>
+                  <h2 id="login-heading">Iniciar sesion</h2>
+                </div>
+
+                <form class="auth-form" id="student-login-form">
+                  <label>
+                    Alumno
+                    <select id="student-user"></select>
+                  </label>
+                  <label>
+                    Contrasena
+                    <input id="student-password" type="password" placeholder="alumno123" autocomplete="current-password" />
+                  </label>
+                  <button class="primary-action" type="submit">Entrar como alumno</button>
+                </form>
+
+                <form class="auth-form hidden" id="tutor-login-form">
+                  <label>
+                    Usuario
+                    <input id="tutor-user" type="text" value="Abril Ayala Sanchez" readonly />
+                  </label>
+                  <label>
+                    Contrasena
+                    <input id="tutor-password" type="password" placeholder="Ingresa tu contrasena" autocomplete="current-password" />
+                  </label>
+                  <div class="login-actions">
+                    <button class="primary-action" type="submit">Entrar como tutor</button>
+                    <button class="secondary-action" type="button" id="reset-tutor-password">Restablecer contrasena</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="student-view" aria-labelledby="student-heading">
+            <div class="environment-bar">
+              <div>
+                <p class="eyebrow">Entorno alumno</p>
+                <h2 id="student-session-title">Panel academico</h2>
+              </div>
+              <button class="secondary-action" type="button" id="logout-student">Cerrar sesion</button>
+            </div>
+
+            <div class="student-layout">
+              <aside class="profile-panel">
+                <div class="avatar" id="student-avatar">AM</div>
+                <div>
+                  <p class="eyebrow">Alumno activo</p>
+                  <h2 id="student-heading">Ana Martinez</h2>
+                  <p class="muted" id="student-career">Ingenieria en Sistemas - 4.o semestre</p>
+                </div>
+                <div class="status-grid">
+                  <div>
+                    <span>Promedio</span>
+                    <strong id="student-average">0.0</strong>
+                  </div>
+                  <div>
+                    <span>Materias</span>
+                    <strong id="student-subject-count">0</strong>
+                  </div>
+                  <div>
+                    <span>Reprobadas</span>
+                    <strong id="student-failed-count">0</strong>
+                  </div>
+                </div>
+                <div class="notice-stack" id="student-notices"></div>
+                <section class="student-message-panel" aria-labelledby="student-messages-heading">
+                  <div class="mini-heading">
+                    <div>
+                      <p class="eyebrow">Mensajes del tutor</p>
+                      <h3 id="student-messages-heading">Bandeja del alumno</h3>
+                    </div>
+                  </div>
+                  <div class="notice-stack" id="student-tutor-messages"></div>
+                  <form class="student-reply-form" id="student-reply-form">
+                    <label>
+                      Responder al tutor
+                      <textarea id="student-reply-input" rows="4" placeholder="Escribe tu respuesta o comentario"></textarea>
+                    </label>
+                    <button class="primary-action" type="submit">Enviar mensaje</button>
+                  </form>
+                </section>
+              </aside>
+
+              <section class="workspace-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Captura responsable</p>
+                    <h2>Materias y calificaciones</h2>
+                  </div>
+                  <button class="primary-action" type="button" id="save-student-data">
+                    Guardar cambios
+                  </button>
+                  <button class="secondary-action" type="button" id="notify-tutor">
+                    Notificar
+                  </button>
+                </div>
+
+                <form class="grade-form" id="grade-form">
+                  <label>
+                    Semestre
+                    <select id="semester-input">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4" selected>4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                    </select>
+                  </label>
+                  <label>
+                    Materia
+                    <input id="subject-input" type="text" placeholder="Ej. Bases de datos" required />
+                  </label>
+                  <label>
+                    Calificacion
+                    <input id="grade-input" type="number" min="0" max="100" step="1" value="80" required />
+                  </label>
+                  <button class="secondary-action" type="submit">Agregar materia</button>
+                </form>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Semestre</th>
+                        <th>Materia</th>
+                        <th>Calificacion</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="student-grade-table"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="tutor-view" aria-labelledby="tutor-heading">
+            <div class="environment-bar">
+              <div>
+                <p class="eyebrow">Entorno tutor</p>
+                <h2 id="tutor-heading">Panel privado de tutorados</h2>
+              </div>
+              <button class="secondary-action" type="button" id="logout-tutor">Cerrar sesion</button>
+            </div>
+
+            <div class="tutor-layout">
+              <section class="dashboard-main">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Tutor</p>
+                    <h2>Panel de tutorados</h2>
+                  </div>
+                  <div class="toolbar">
+                    <select id="semester-filter" aria-label="Filtrar por semestre">
+                      <option value="all">Todos los semestres</option>
+                    </select>
+                    <button class="secondary-action" type="button" id="generate-report">Generar reporte</button>
+                  </div>
+                </div>
+
+                <div class="kpi-grid">
+                  <div class="kpi">
+                    <span>Tutorados activos</span>
+                    <strong id="active-students">0</strong>
+                  </div>
+                  <div class="kpi">
+                    <span>Sin captura</span>
+                    <strong id="pending-students">0</strong>
+                  </div>
+                  <div class="kpi danger">
+                    <span>Con riesgo</span>
+                    <strong id="risk-students">0</strong>
+                  </div>
+                  <div class="kpi warning">
+                    <span>Reprobacion</span>
+                    <strong id="failure-rate">0%</strong>
+                  </div>
+                </div>
+
+                <div class="analytics-grid">
+                  <article class="chart-panel">
+                    <div class="mini-heading">
+                      <h3>Promedio por semestre</h3>
+                      <span id="chart-scope">Global</span>
+                    </div>
+                    <canvas id="semester-chart" width="720" height="320" aria-label="Grafica de promedio por semestre"></canvas>
+                  </article>
+                  <article class="chart-panel">
+                    <div class="mini-heading">
+                      <h3>Materias con mayor dificultad</h3>
+                      <span>Reprobaciones</span>
+                    </div>
+                    <div class="difficulty-list" id="difficulty-list"></div>
+                  </article>
+                </div>
+
+                <section class="management-panel" aria-labelledby="student-management-heading">
+                  <div class="mini-heading">
+                    <div>
+                      <p class="eyebrow">Administracion</p>
+                      <h3 id="student-management-heading">Agregar alumno tutorado</h3>
+                    </div>
+                  </div>
+                  <form class="student-admin-form" id="add-student-form">
+                    <label>
+                      Nombre
+                      <input id="new-student-name" type="text" placeholder="Nombre del alumno" required />
+                    </label>
+                    <label>
+                      Carrera
+                      <input id="new-student-career" type="text" value="Ingenieria en Sistemas" required />
+                    </label>
+                    <label>
+                      Semestre
+                      <select id="new-student-semester">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                      </select>
+                    </label>
+                    <button class="primary-action" type="submit">Agregar alumno</button>
+                  </form>
+                </section>
+
+                <div class="table-wrap tutor-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Alumno</th>
+                        <th>Semestre</th>
+                        <th>Promedio</th>
+                        <th>Reprobadas</th>
+                        <th>Captura</th>
+                        <th>Riesgo</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tutor-student-table"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <aside class="detail-panel">
+                <section class="auth-panel" aria-labelledby="tutor-security-heading">
+                  <div class="auth-heading">
+                    <div>
+                      <p class="eyebrow">Cuenta tutor</p>
+                      <h3 id="tutor-security-heading">Seguridad de cuenta</h3>
+                    </div>
+                    <span class="badge ok" id="session-status">Sesion activa</span>
+                  </div>
+
+                  <form class="auth-form" id="password-form">
+                    <label>
+                      Nueva contrasena
+                      <input id="new-password" type="password" minlength="6" autocomplete="new-password" />
+                    </label>
+                    <label>
+                      Confirmar contrasena
+                      <input id="confirm-password" type="password" minlength="6" autocomplete="new-password" />
+                    </label>
+                    <div class="auth-actions">
+                      <button class="primary-action" type="submit">Cambiar contrasena</button>
+                    </div>
+                  </form>
+                </section>
+
+                <div id="student-detail"></div>
+                <div class="notice-stack" id="student-update-notices"></div>
+                <form class="message-box" id="message-form">
+                  <label>
+                    Mensaje al alumno
+                    <textarea id="message-input" rows="5" placeholder="Escribe una recomendacion o cita de seguimiento"></textarea>
+                  </label>
+                  <button class="primary-action" type="submit">Enviar mensaje</button>
+                </form>
+                <div class="notice-stack" id="tutor-notices"></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view" id="tutor-detail-view" aria-labelledby="tutor-detail-heading">
+            <div class="environment-bar">
+              <div>
+                <p class="eyebrow">Detalle del tutorado</p>
+                <h2 id="tutor-detail-heading">Expediente academico</h2>
+              </div>
+              <div class="toolbar">
+                <button class="secondary-action" type="button" id="back-to-tutor">Volver al panel</button>
+                <button class="secondary-action" type="button" id="logout-tutor-detail">Cerrar sesion</button>
+              </div>
+            </div>
+            <div id="tutor-detail-page"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
